@@ -95,43 +95,17 @@ function initPage(images) {
     }
   }
 
-  function contrastColor(r, g, b) {
-    const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-    return luminance > 0.5 ? '#000' : '#fff';
-  }
-
   const artwork = document.getElementById('artwork');
   const panel = document.getElementById('panel');
-  const menu = document.getElementById('menu');
-  const btnRefresh = document.getElementById('btn-refresh');
-  const btnMenu = document.getElementById('btn-menu');
-  const nav = document.getElementById('nav');
-
   artwork.addEventListener('click', (e) => {
     e.stopPropagation();
-    const isOpen = panel.classList.toggle('open');
-    if (nav) nav.style.visibility = isOpen ? 'hidden' : 'visible';
+    panel.classList.toggle('open');
   });
 
   panel.addEventListener('click', (e) => {
     e.stopPropagation();
     panel.classList.remove('open');
-    if (nav) nav.style.visibility = 'visible';
   });
-
-  if (btnRefresh) {
-    btnRefresh.addEventListener('click', () => {
-      window.location.reload();
-    });
-  }
-
-  if (btnMenu && menu) {
-    btnMenu.addEventListener('click', () => {
-      const isOpen = menu.classList.toggle('open');
-      if (btnRefresh) btnRefresh.disabled = isOpen;
-      btnMenu.textContent = isOpen ? 'STAY' : 'MENU';
-    });
-  }
 
   const bioTrigger = document.getElementById('bio-trigger');
 const bioPanel = document.getElementById('bio-panel');
@@ -165,32 +139,10 @@ bioPanel.addEventListener('click', (e) => {
       b: c.b
     }));
 
-    if (btnRefresh && btnMenu) {
-      btnRefresh.style.background =
-        `rgb(${points[0].r}, ${points[0].g}, ${points[0].b})`;
-      btnMenu.style.background =
-        `rgb(${points[1].r}, ${points[1].g}, ${points[1].b})`;
-      btnRefresh.style.color =
-        contrastColor(points[0].r, points[0].g, points[0].b);
-      btnMenu.style.color =
-        contrastColor(points[1].r, points[1].g, points[1].b);
-    }
-
     startAnimation(points);
     artwork.src = randomImage;
     loadMeta(randomImage);
 
-    if (nav) {
-      setTimeout(() => {
-        const rect = artwork.getBoundingClientRect();
-        const bottomOfPhoto = rect.bottom;
-        const bottomOfScreen = window.innerHeight;
-        const middle = bottomOfPhoto + (bottomOfScreen - bottomOfPhoto) / 2;
-        nav.style.top = middle + 'px';
-        nav.style.transform = 'translate(-50%, -50%)';
-        nav.style.opacity = '1';
-      }, 200);
-    }
   };
   img.src = randomImage;
 }
