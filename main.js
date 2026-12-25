@@ -176,6 +176,13 @@ bioPanel.addEventListener('click', (e) => {
         contrastColor(points[1].r, points[1].g, points[1].b);
     }
 
+    const mark = document.getElementById('glf-mark');
+    if (mark) {
+      const c = points[Math.floor(Math.random() * points.length)];
+      mark.style.fill = `rgb(${c.r}, ${c.g}, ${c.b})`;
+      artwork.addEventListener('load', () => mark.classList.add('visible'), { once: true });
+    }
+
     startAnimation(points);
     artwork.src = randomImage;
     loadMeta(randomImage);
