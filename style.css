@@ -1,195 +1,69 @@
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { overflow: hidden; background: #000; }
-
-canvas {
-  position: fixed;
-  top: 0; left: 0;
-  width: 100vw; height: 100vh;
+@font-face {
+  font-family: "Caprasimo";
+  src: url("/fonts/caprasimo.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
-h1 {
-  position: fixed;
-  top: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  font-family: 'M PLUS Rounded 1c', monospace;
-  font-size: 2rem;
-  font-weight: normal;
-  letter-spacing: 0.3em;
-  color: #fff;
-  white-space: nowrap;
-  z-index: 10;
-  cursor: pointer;
+:root {
+  color-scheme: light;
+  --bg: #f9e6e1;
+  --face: #d63a5c;
+  --ink: #6b2e3c;
 }
 
-#bio-panel {
-  position: fixed;
-  top: 0;
-  left: 50%;
-  transform: translate(-50%, -100%);
-  width: 50vw;
-  max-height: 80vh;
-  background: rgba(0, 0, 0, 0.75);
-  z-index: 20;
-  overflow-y: auto;
-  transition: transform 0.6s ease;
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Caprasimo", Georgia, serif;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
 }
 
-#bio-panel.open {
-  transform: translate(-50%, 0);
-}
-
-#bio-inner {
-  padding: 2rem;
+main {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  font-family: monospace;
-  color: #fff;
+  align-items: center;
+  gap: clamp(14px, 3vmin, 26px);
+  padding: 24px;
+  text-align: center;
 }
 
-#bio-inner a {
-  color: #fff;
-  opacity: 0.7;
-  text-decoration: none;
-  letter-spacing: 0.1em;
-  font-size: 0.8rem;
-}
-
-#bio-inner a:hover {
-  opacity: 1;
-}
-
-#bio-inner p {
-  font-size: 0.8rem;
-  line-height: 1.7;
-  letter-spacing: 0.05em;
-  opacity: 0.85;
-}
-
-h2 {
-  position: fixed;
-  top: 5rem;
-  left: 50%;
-  transform: translateX(-50%);
-  font-family: 'M PLUS Rounded 1c', monospace;
-  font-size: 0.8rem;
-  font-weight: normal;
-  letter-spacing: 0.3em;
-  color: #fff;
-  white-space: nowrap;
-  z-index: 10;
-  opacity: 0.6;
-}
-
-#artwork-wrap {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 10;
-}
-
-img#artwork {
-  display: block;
-  max-width: 50vw;
-  max-height: 60vh;
-  width: auto;
+.face {
+  width: clamp(64px, 13vmin, 128px);
   height: auto;
-  cursor: pointer;
+  color: var(--face);
+  animation: breathe 7s ease-in-out infinite;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
-#panel {
-  position: fixed;
-  z-index: 20;
-  background: rgba(0, 0, 0, 0.75);
-  overflow-y: auto;
-  transition: transform 0.6s ease;
+.note {
+  font-size: clamp(0.85rem, 1.9vmin, 1.05rem);
+  line-height: 1.5;
+  letter-spacing: 0.04em;
 }
 
-@media (orientation: landscape) {
-  #panel {
-    bottom: 0;
-    left: 50%;
-    transform: translate(-50%, 100%);
-    width: 50vw;
-    height: auto;
-    max-height: 80vh;
-    overflow-y: auto;
-  }
-  #panel.open {
-    transform: translate(-50%, 0);
-  }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
-@media (orientation: portrait) {
-  img#artwork {
-    max-width: 80vw;
-    max-height: 50vh;
-  }
-  #bio-panel {
-    width: 100vw;
-  }
-  #panel {
-    bottom: 0;
-    left: 0;
-    width: 100vw;
-    height: 60vh;
-    transform: translateY(100%);
-  }
-  #panel.open {
-    transform: translateY(0);
-  }
+@keyframes breathe {
+  0%, 100% { transform: scale(1) rotate(-1deg); }
+  50%      { transform: scale(1.04) rotate(1deg); }
 }
 
-#panel-inner {
-  padding: 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  font-family: monospace;
-  color: #fff;
-  min-height: 100%;
-}
-
-#meta-title {
-  font-size: 1rem;
-  letter-spacing: 0.15em;
-  font-weight: bold;
-}
-
-#meta-description {
-  font-size: 0.8rem;
-  line-height: 1.7;
-  letter-spacing: 0.05em;
-  opacity: 0.85;
-}
-
-#meta-footer {
-  margin-top: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-#meta-date,
-#meta-creator,
-#meta-jobtitle {
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  opacity: 0.6;
-}
-
-/* Gezicht uitgesneden uit de foto: de animatie erachter schijnt erdoor */
-img#artwork {
-  -webkit-mask-image: linear-gradient(#000, #000), url('GLF_mark.svg');
-  mask-image: linear-gradient(#000, #000), url('GLF_mark.svg');
-  -webkit-mask-size: 100% 100%, auto 75%;
-  mask-size: 100% 100%, auto 75%;
-  -webkit-mask-position: center, center;
-  mask-position: center, center;
-  -webkit-mask-repeat: no-repeat, no-repeat;
-  mask-repeat: no-repeat, no-repeat;
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
+@media (prefers-reduced-motion: reduce) {
+  .face { animation: none; }
 }
